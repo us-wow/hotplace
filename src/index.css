@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,700&family=Pretendard:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Display: 세리프 (Fraunces — 토스에는 없는 차별 포인트) */
+  --font-display: "Fraunces", Georgia, serif;
+  /* Body: 한글 친화 (Pretendard) */
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+
+  /* 모노톤 + 단일 액센트 */
+  --color-stone: #F5F4F0;        /* 따뜻한 배경 */
+  --color-ink: #1A1A1A;           /* 본문 */
+  --color-muted: #8A8580;         /* 보조 텍스트 */
+  --color-line: #E8E5DE;          /* 구분선 */
+  --color-accent: #D14B2F;        /* 단일 액센트 (테라코타) */
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-stone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02";
+    -webkit-tap-highlight-color: transparent;
+  }
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
